@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year - Journal & Playlist</title>
+  <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <h1>From My Heart to Yours</h1>
+    <p>Just as autumn leaves drift gently from the trees,I find myself falling for you, again and again, with every season.</p>
+  </header>
+
+  <nav>
+    <a href="#" data-target="home">Home</a>
+    <a href="#" data-target="letters">Letters</a>
+    <a href="#" data-target="videos">Memories</a>
+    <a href="#" data-target="flowers">Flowers</a>
+  </nav> 
+
+  <main id="main">
+
+    <section id="home">
+      <h2>My Beloved Kriza,</h2>
+
+      <div class="home-intro">
+        <p>I made this website as the New Year begins, even with distance between us. Inside are pieces of my heart — songs that carry my feelings for you, letters I couldn’t keep to myself, and moments that remind me why I endure the distance. 
+        </p>
+        <p>
+          This is how I stay close to you when I can’t hold you. No matter how far apart we are, my love will always find its way to you.
+        </p>
+      </div>
+
+      <h4>Mga Liham</h4>
+
+      <div class="letters-preview">
+        <div class="preview-card" onclick="openLetterRequest('letter1')">
+          <div class="tags"><span class="tag I">I</span></div>
+          <p>HNY, My Love!</p>
+        </div>
+
+        <div class="preview-card" onclick="openLetterRequest('letter2')">
+          <div class="tags"><span class="tag love">love</span></div>
+          <p>6 Months of Love</p>
+        </div>
+
+        <div class="preview-card" onclick="openLetterRequest('letter3')">
+          <div class="tags"><span class="tag you">you</span></div>
+          <p>My heart belongs to you.</p>
+        </div>
+
+        <div class="preview-card" onclick="openLetterRequest('letter4')">
+          <div class="tags"><span class="tag so">so</span></div>
+          <p>I look at you</p>
+        </div>
+
+        <div class="preview-card" onclick="openLetterRequest('letter5')">
+          <div class="tags"><span class="tag much">much</span></div>
+          <p>and I can see my life in 15 years.</p>
+        </div>
+
+        <div class="preview-card" onclick="openLetterRequest('letter6')">
+          <div class="tags"><span class="tag kriza camelle">kriza camelle</span></div>
+          <p>I love you. All ways. Always.</p>
+        </div>
+      </div>
+
+      <!-- Playlist Section -->
+      <div class="playlist-container">
+        <h3>Songs That Remind Me of You</h3>
+
+        <!-- Hidden radios -->
+        <input type="radio" name="slider" id="item-1" checked>
+        <input type="radio" name="slider" id="item-2">
+        <input type="radio" name="slider" id="item-3">
+        <input type="radio" name="slider" id="item-4">
+        <input type="radio" name="slider" id="item-5">
+        <input type="radio" name="slider" id="item-6">
+
+        <!-- Cards -->
+        <div class="cards">
+          <label class="card" for="item-1" id="song-1">
+            <img src="music/YouandMe.jpg" alt="You and Me">
+          </label>
+          <label class="card" for="item-2" id="song-2">
+            <img src="music/Kalapastangan.jpg" alt="Kalapastangan">
+          </label>
+          <label class="card" for="item-3" id="song-3">
+            <img src="music/Libu-Libong Buwan.jpg" alt="Libu-Libong Buwan">
+          </label>
+          <label class="card" for="item-4" id="song-4">
+            <img src="music/Fallingforyou.jpg" alt="Fallingforyou">
+          </label>
+          <label class="card" for="item-5" id="song-5">
+            <img src="music/About You.jpg" alt="About You">
+          </label>
+          <label class="card" for="item-6" id="song-6">
+            <img src="music/huling%20uyayi%20ko%2C%20sinta.jpg" alt="Huling Uyayi Ko, Sinta">
+          </label>
+        </div>
+
+        <!-- Player -->
+        <div class="player">
+          <div class="song-info active" id="song-info-1">
+            <div class="title">You and Me</div>
+            <div class="song-details">
+              <span class="artist">Lifehouse</span>
+              <span class="duration">3:35</span>
+            </div>
+            <div class="progress-bar"><div class="progress"></div></div>
+            <div class="time-indicator"><span class="elapsed"></span><span class="remaining"></span></div>
+          </div>
+
+          <div class="song-info" id="song-info-2">
+            <div class="title">Kalapastangan</div>
+            <div class="song-details"><span class="artist">Fitter karma</span><span class="duration">4:36</span></div>
+            <div class="progress-bar"><div class="progress"></div></div>
+            <div class="time-indicator"><span class="elapsed"></span><span class="remaining"></span></div>
+          </div>
+
+          <div class="song-info" id="song-info-3">
+            <div class="title">Libu-Libong Buwan</div>
+            <div class="song-details"><span class="artist">Kyle Raphael</span><span class="duration">3:00</span></div>
+            <div class="progress-bar"><div class="progress"></div></div>
+            <div class="time-indicator"><span class="elapsed"></span><span class="remaining"></span></div>
+          </div>
+
+          <div class="song-info" id="song-info-4">
+            <div class="title">Fallingforyou</div>
+            <div class="song-details"><span class="artist">The 1975</span><span class="duration">4:01</span></div>
+            <div class="progress-bar"><div class="progress"></div></div>
+            <div class="time-indicator"><span class="elapsed"></span><span class="remaining"></span></div>
+          </div>
+
+          <div class="song-info" id="song-info-5">
+            <div class="title">About You</div>
+            <div class="song-details"><span class="artist">The 1975</span><span class="duration">5:27</span></div>
+            <div class="progress-bar"><div class="progress"></div></div>
+            <div class="time-indicator"><span class="elapsed"></span><span class="remaining"></span></div>
+          </div>
+
+          <div class="song-info" id="song-info-6">
+            <div class="title">Huling Uyayi Ko, Sinta</div>
+            <div class="song-details"><span class="artist">Ian Quiruz</span><span class="duration">7:40</span></div>
+            <div class="progress-bar"><div class="progress"></div></div>
+            <div class="time-indicator"><span class="elapsed"></span><span class="remaining"></span></div>
+          </div>
+
+          <div class="controls">
+            <button id="prev">◁</button>
+            <button id="pause">▐▐</button>
+            <button id="next">▷</button>
+          </div>
+
+          <div class="extra-controls">
+            <button id="favorite" class="favorite-btn">♡</button>
+          </div>
+
+          <!-- Audio Element for Playlist -->
+          <audio id="audioPlayer" style="display: none;">
+            <source src="music/You%20and%20Me.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+        </div>
+      </div>
+    </section>
+
+    <!-- LETTERS (LOCKED) -->
+    <section id="letters" class="hidden">
+      <h2>Letters</h2>
+
+      <div id="lockScreen" class="password-box">
+        <p>This section is private.</p>
+        <input type="password" id="passwordInput" placeholder="Enter password">
+        <button onclick="unlockLetters()">Unlock</button>
+      </div>
+
+      <div id="lettersContent" class="hidden">
+        <div id="lettersList"></div>
+      </div>
+    </section>
+
+    <!-- VIDEOS -->
+    <section id="videos" class="hidden">
+      <h2>Memories</h2>
+      <p>For now, there’s only one video here, but this is just the beginning. When I finally come to Butuan, I hope we create beautiful and meaningful memories together. I want my camera to capture not just moments, but the love, laughter, and warmth we share. These videos will be reminders of the time we spent side by side—memories we can look back on and cherish, always.</p>
+      <video id="memoriesVideo1" controls width="100%" poster="videos/poster1.jpg">
+        <!-- Prefer MP4 (existing file in folder) -->
+        <source src="videos/IMG_1800.mp4" type="video/mp4">
+        <!-- MOV fallback (if browser supports it) -->
+        <source src="videos/video1.mov" type="video/quicktime">
+        Your browser does not support the video tag.
+      </video>
+    </section>
+
+    <!-- FLOWERS -->
+    <section id="flowers" class="hidden">
+      <h2>Flowers</h2>
+      <p>Every flower here carries the love I feel for you. Just like our story, they grow more beautiful with time. You make my world brighter in ways I never imagined, even on the simplest days. This little garden is made only for you, with care and love in every detail. Each bloom is a reminder of how special you are to me. No matter where life takes us, my love for you will always continue to grow.</p>
+      
+      <!-- Flowers Gallery -->
+      <div class="flowers-gallery">
+        <div class="flower-card">
+          <img src="flowers/November%2005%2C%202025.webp" alt="Flower - November 05, 2025">
+          <div class="flower-date">November 5, 2025</div>
+        </div>
+        <div class="flower-card">
+          <img src="flowers/December%2006%2C%202025.jpg" alt="Flower - December 06, 2025">
+          <div class="flower-date">December 6, 2025</div>
+        </div>
+        <div class="flower-card">
+          <img src="flowers/January%2020%2C%202026.webp" alt="Flower - January 20, 2026">
+          <div class="flower-date">January 20, 2026</div>
+        </div>
+        <div class="flower-card">
+          <img src="flowers/February%2016%2C%202026.jpg" alt="Flower - February 16, 2026">
+          <div class="flower-date">February 16, 2026</div>
+        </div>
+         <div class="flower-card">
+          <img src="flowers/February%2025%2C%202026.jpg" alt="Flower - February 25, 2026">
+          <div class="flower-date">February 25, 2026</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="letterModal" class="modal" style="display:none;">
+    <div class="modal-content" id="letterModalContent">
+      <button id="closeLetterModal" type="button">Close</button>
+      <div id="letterModalBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+<!-- Hidden Letter Templates -->
+<div id="letter-templates" style="display:none;">
+
+  <div id="letter1">
+    <h2>A New Year with You</h2>
+
+    <p>My love,</p>
+
+    <p>
+      It’s a new year, and while everyone is busy celebrating, making noise, and setting goals for themselves,
+      I find myself quietly thinking about you. Out of all the things I want to bring with me into this year,
+      ikaw ang pinaka-sigurado ako. I don’t want to leave us behind. I want to keep choosing you, even as
+      everything else around us keeps changing.
+    </p>
+
+    <p>
+      Sometimes I laugh when I think about how we started. We were just friends back then—pure teasing,
+      constant asaran, and honestly, there were moments when you really got on my nerves.
+      May mga araw na napipikon ako sa’yo, may mga times na naiirita ako at nagtatanong sa sarili ko kung bakit
+      ba kita kinakausap. I never imagined that the same person who annoyed me before would eventually become
+      the one who understands me the most. Since 2021, we slowly became part of each other’s lives, and without
+      realizing it, something deeper grew. Friends to lovers wasn’t planned, but it happened so naturally with you.
+    </p>
+
+    <p>
+      Being in a long-distance relationship is hard. There are days when missing you feels heavy, and when I wish I could just sit beside you after a long day. It’s even harder
+      knowing that we’re not legal yet, that we still have to be careful and quiet. Sometimes it scares me,
+      but despite all that, I still choose you. Even from afar, you’ve become my
+      safe place—my comfort, my calm, my constant.
+    </p>
+
+    <p>
+      We’re both still in our second year of college, still figuring out who we are and what we want for the
+      future. Nothing feels fully stable yet, and there are so many uncertainties ahead of us. But one thing
+      I’m sure of is that I want to grow with you. I want to learn, fail, and succeed knowing that you’re there,
+      even if distance separates us for now.
+    </p>
+
+    <p>
+      This year feels different, maybe because there’s a chance we’ll finally meet. The thought of seeing you
+      for the first time makes my heart nervous and excited at the same time. I imagine looking at you without
+      a screen, hearing your laugh in person, and finally being close enough to reach for you. If that moment
+      comes, I know I’ll be scared—but more than that, I’ll be grateful. Grateful that patience, trust, and love
+      led us there.
+    </p>
+
+    <p>
+      As this new year begins, I want you to know that I’m here. Through distance, through waiting, through all
+      the things we still can’t control. I don’t have everything figured out, but loving you is something I’m
+      sure of. I promise to keep choosing you, to be patient with us, and to hold on—no matter how far you are.
+    </p>
+
+    <p>
+      Happy New Year, My Love. Here’s to another year of us.
+    </p>
+  </div>
+
+    <div id="letter2">
+      <h3>6 Months with You.</h3>
+
+<p>My love,</p>
+
+<p>
+  Six months ago, I didn’t fully understand what it meant to commit to someone from afar.
+  I knew it wouldn’t be easy, but I also didn’t expect how deeply you would become part of my
+  everyday life. Somewhere along the way, loving you became natural—something I carry with me
+  through ordinary days and quiet moments.
+</p>
+
+<p>
+  What I appreciate most about us is how honest everything feels. There’s no pressure to be
+  perfect, no need to pretend. We talk about real things, we laugh at small moments, and even
+  when words run out, your presence still feels steady. You make me feel understood in ways
+  I didn’t know I needed.
+</p>
+
+<p>
+  These six months taught me patience. They taught me how love can exist even without
+  physical closeness. There are days when distance feels heavy, when I wish I could reach
+  for you after a long day, but even then, choosing you still feels right. Even from afar,
+  you remain someone I trust and feel safe with.
+</p>
+
+<p>
+  We’re both still figuring things out—school, responsibilities, and the kind of future
+  we want to build. Nothing feels fully certain yet, and sometimes that uncertainty is
+  overwhelming. But knowing that you’re here, choosing me the way I choose you, gives me
+  comfort and balance.
+</p>
+
+<p>
+  This monthsary isn’t about big promises or grand gestures. It’s simply a reminder of
+  consistency. Of effort. Of staying. Thank you for choosing me for six months, for your
+  patience, and for the quiet love you give every day.
+</p>
+
+<p>
+  Happy 6th monthsary, my love. I’m grateful for what we have, and I’m glad it’s you.
+</p>
+    </div>
+
+  <div id="letter3">
+      <h3>Thank You.</h3>
+      <p>Baby,</p>
+
+<p>
+  I just want to say thank you—for who you are and for how you love.
+  You show up in ways that feel quiet but steady, and that means more
+  to me than big words or grand gestures.
+</p>
+
+<p>
+  I appreciate how you understand me even when I don’t say much.
+  There are moments when I’m tired, overwhelmed, or unsure, and you
+  don’t push me to explain everything. You simply stay, and somehow,
+  that already makes things lighter.
+</p>
+
+<p>
+  Loving you feels easy in the best way. There’s no pressure, no need
+  to impress, and no fear of being misunderstood. I can be soft with
+  you. I can be honest. I can just exist—and you make me feel accepted.
+</p>
+
+<p>
+  Thank you for the care you give in small, consistent ways.
+  The messages, the check-ins, the simple effort you put in.
+  Those things remind me every day that I matter to you.
+</p>
+
+<p>
+  I don’t always say it out loud, but I notice everything.
+  And I’m deeply thankful to be loved by you the way you do.
+</p>
+
+<p>
+  Always grateful for you.
+</p>
+  </div>
+
+  <div id="letter4">
+      <h4>Our Future.</h4>
+      <p>My love,</p>
+
+<p>
+  When I think about the future, you are always there.
+  Not in a perfect picture, not in an easy story—but in something real,
+  something worth fighting for, even when things feel uncertain.
+</p>
+
+<p>
+  I know our situation isn’t simple. Being together while still having
+  to hide, having to wait, and knowing that being legal with our families
+  won’t come easily—it’s heavy sometimes. There are days when it feels
+  unfair and exhausting, but even then, I don’t see myself choosing a
+  different path, as long as it’s with you.
+</p>
+
+<p>
+  Our future won’t be built overnight. It will take patience, strength,
+  and a lot of understanding—especially when it comes to our families.
+  I know there will be moments when we’ll question ourselves, when the
+  waiting will feel too long, and when the fear of not being accepted
+  will hurt. Still, I hope we hold on and choose each other every day.
+</p>
+
+<p>
+  At pag nalagpasan natin lahat ng iyon, I imagine us finally sharing
+  one home. Isang tahanan na tahimik, payapa, at ligtas para sa atin
+  pareho. Walang sigawan, walang mabibigat na salita—kung may problema
+  man, pag-uusapan natin nang mahinahon at may respeto.
+</p>
+
+<p>
+  I see us waking up in the same bed, not rushing, not angry—just calm.
+  Gigising tayo dahil sa liwanag ng umaga o dahil ginugulo na tayo ng
+  mga alaga nating aso at pusa. Tatawa tayo kahit antok pa,
+  and we’ll start the day without fear or tension.
+</p>
+
+<p>
+  Maghahanda tayo ng umagahan nang magkasama, simple lang pero puno ng
+  lambing. Kakain tayo sa iisang mesa, nagkukuwento tungkol sa araw
+  natin, sa trabaho, at sa mga maliliit na bagay na mahalaga lang
+  sa atin.
+</p>
+
+<p>
+  I imagine us going to work together—sabay papasok, sabay uuwi.
+  Ihahatid at susunduin kita, not because I have to, but because I want to.
+  At sa pag-uwi, alam nating may tahanan tayong babalikan
+  at may taong naghihintay.
+</p>
+
+<p>
+  Our home won’t be perfect, but it will be peaceful.
+  Isang lugar kung saan pwede tayong mapagod, maging mahina,
+  at magpahinga sa yakap ng isa’t isa. Isang tahanan na hindi
+  nakakasakal, kundi nagbibigay ng pahinga.
+</p>
+
+<p>
+  Kapag may hindi pagkakaintindihan, pipiliin nating ayusin,
+  hindi manakit. Pipiliin nating intindihin ang isa’t isa,
+  hindi manalo. Because loving you also means protecting our peace.
+</p>
+
+<p>
+  I don’t promise that the road will be easy,
+  but I promise that I’ll keep choosing you,
+  even when it’s hard—especially when it’s hard.
+</p>
+
+<p>mahal na mahal kita.</p>
+
+</div>
+
+  <div id="letter5">
+    <h4>Happy 7th Monthsary, Love!</h4>
+    <p>
+      Grabe, seven months na tayo.
+    </p>
+    <p>
+      I know nitong January and February, napapadalas ang pag-aaway natin. May mga misunderstandings, may mga tampuhan, at minsan may mga pag uusap na hindi agad nag kakaintindihan. Pero siguro ganon talaga kapag tumatagal mas nakikilala natin ang isa't isa, mas lumalabas ang differences, at mas natututo tayong mag-adjust. And despite all of that, I still know in my heart that we are happy in our relationship. Hindi naman mawawala ang problems, pero mas nangingibabaw pa rin ang pagmamahal at ang desire nating ayusin ang lahat.
+    </p>
+    <p>
+      Thank you for choosing to stay, even on the days when things feel heavy. Thank you for being patient with me, for trying to understand me, and for loving me kahit hindi ako perfect. I appreciate you more than you know.
+    </p>
+    <p>
+      Sa bawat araw na dumadaan, mas lalo kitang gustong makita at makasama. Mas lalo kong nare-realize kung gaano ka kahalaga sa akin. Hindi man ngayon agad-agad, but I truly hope soon we'll have more moments together—more laughs, more kwentos, more memories na tayo lang.
+    </p>
+    <p>
+      I'm proud of us for making it this far. Seven months may not be years yet, but it's seven months of love, growth, forgiveness, and commitment. And if there's one thing I'm sure of, it's that I want to keep choosing you—kahit may tampuhan, kahit may misunderstandings, kahit may challenges.
+    </p>
+    <p>
+      I love you so much!!
+    </p>
+  </div>
+
+  <div id="letter6">
+    <h4>Happy Valentine's Day!</h4>
+    <p>My love,</p>
+    <p>
+      It's our first Valentine's Day together, and I know hindi ito naging perfect, especially because nainis ka sa akin. But I hope you still felt how sincere and deep my love is for you. Being with you makes every day feel like Valentine's Day, kaya you deserve flowers not only during special occasions, but even on random days — "just because" flowers, ika nga nila.
+    </p>
+    <p>
+      Even if you say that flowers are not practical, I will never stop giving them to you. It is one of the ways I express how much I love you and how serious I am about us. You deserve everything — whether it's material things or genuine love. Kahit na mahal ang bulaklak, especially during Valentine's Day, I am willing to save for them just to see your sweet smile. Your happiness means everything to me, especially because we are in a ldr. Kahit mahirapan akong maipadala iyon sa'yo dahil sa layo natin, every effort will always be worth it.
+    </p>
+    <p>
+      I know nahihiya ka kapag pinapadalhan kita ng flowers in public, but that's how much I love you. I am never ashamed to show the world that you are my girlfriend. Also, I promise not to let go of your hand when we feel their eyes on us. I will always stand beside you, making you feel safe, loved, and proud of who you are.
+    </p>
+    <p>
+      Naalala ko rin yung sinabi mo last night, that you feel shy because people stare at you, and you think they judge you. You even said that maybe they were thinking, "Ang pangit naman ng babaeng ito, nakatanggap ng bulaklak." But please listen to me when I say this na in my eyes, you are the most beautiful woman I have ever seen. Hindi lang sa panlabas mong anyo, kundi pati sa kabutihan ng puso mo, sa pagiging totoo mo, at sa kung paano mo ako mahalin.
+    </p>
+    <p>
+      Sometimes, I wish I could lend you my eyes so you could see yourself the way I see you. Maybe then you would understand why I admire you so deeply, why I am proud of you, and why my love for you continues to grow every single day. You are more than enough, more beautiful, more precious, and more special than you realize.
+    </p>
+    <p>
+      Thank you for loving me, for staying with me, and for choosing me despite my imperfections. I may not always be perfect, and I may make mistakes, but one thing I promise is that my love for you will always be genuine and constant.
+    </p>
+    <p>
+      This Valentine's Day may not be perfect, but my love for you is real, patient, and everlasting. And as long as I have you, every day will always feel like Valentine's Day.
+    </p>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,537 @@
+/* ===============================
+   RESET & BASE
+================================ */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Times New Roman', serif;
+  background: #fff;
+  color: #000;
+  letter-spacing: 0.3px;
+}
+
+header {
+  padding: 40px 20px 20px;
+  text-align: center;
+  border-bottom: 1px solid #000;
+}
+
+header h1 {
+  margin: 0;
+  font-weight: normal;
+  letter-spacing: 2px;
+}
+
+header p {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  padding: 15px 0;
+  border-bottom: 1px solid #000;
+  position: relative;
+  z-index: 50;
+}
+
+nav a {
+  text-decoration: none;
+  color: #000;
+  font-size: 14px;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+main {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 0 20px;
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+
+main.fade {
+  opacity: 0;
+}
+
+h2 {
+  font-weight: normal;
+  font-size: 18px;
+  margin-bottom: 30px;
+  text-transform: lowercase;
+}
+
+/* Heading sizes */
+h3 {
+  font-size: 18px; /* explicit size for playlist h3 */
+  font-weight: bold;
+}
+
+h4 {
+  font-family: 'Times New Roman', serif; /* make Liham Times New Roman */
+  font-size: 18px; /* match H3 size */
+  font-weight: bold;
+}
+
+textarea,
+input {
+  width: 100%;
+  border: 1px solid #000;
+  padding: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  margin-top: 15px;
+}
+
+button {
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.entry {
+  margin-top: 20px;
+}
+
+.date {
+  font-size: 11px;
+  color: #777;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* ===============================
+   PLAYLIST SECTION
+================================ */
+
+.playlist-container {
+  margin-top: 40px;
+}
+
+input[type="radio"] {
+  display: none;
+}
+
+/* --- CAROUSEL --- */
+.cards {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  margin-bottom: 25px;
+}
+
+.card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 60%;
+  height: 100%;
+  transform: translate(-50%, -50%) scale(0.85);
+  border-radius: 16px;
+  border: 2px solid #bbb;
+  background: #ddd;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  opacity: 0.35;
+  transition: all 0.45s ease;
+  cursor: pointer;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card img {
+  width: 90%;
+  height: 80%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* ===== ACTIVE CARD ===== */
+#item-1:checked ~ .cards #song-1,
+#item-2:checked ~ .cards #song-2,
+#item-3:checked ~ .cards #song-3,
+#item-4:checked ~ .cards #song-4,
+#item-5:checked ~ .cards #song-5,
+#item-6:checked ~ .cards #song-6 {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+  z-index: 3;
+}
+
+/* ===== LEFT CARD ===== */
+#item-1:checked ~ .cards #song-6,
+#item-2:checked ~ .cards #song-1,
+#item-3:checked ~ .cards #song-2,
+#item-4:checked ~ .cards #song-3,
+#item-5:checked ~ .cards #song-4,
+#item-6:checked ~ .cards #song-5 {
+  transform: translate(-140%, -50%) scale(0.85);
+  opacity: 0.3;
+  z-index: 1;
+}
+
+/* ===== RIGHT CARD ===== */
+#item-1:checked ~ .cards #song-2,
+#item-2:checked ~ .cards #song-3,
+#item-3:checked ~ .cards #song-4,
+#item-4:checked ~ .cards #song-5,
+#item-5:checked ~ .cards #song-6,
+#item-6:checked ~ .cards #song-1 {
+  transform: translate(40%, -50%) scale(0.85);
+  opacity: 0.3;
+  z-index: 1;
+}
+
+/* ===============================
+   PLAYER
+================================ */
+
+.player {
+  margin-top: 20px;
+  border: 2px solid #ccc;
+  border-radius: 16px;
+  background-color: #f2f2f2;
+  padding: 22px;
+  position: relative;
+}
+
+.song-info {
+  display: none;
+}
+
+.song-info.active {
+  display: block;
+}
+
+.song-info .title {
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.song-details {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.progress-bar {
+  height: 6px;
+  width: 100%;
+  background: #e0e0e0;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+.progress {
+  height: 100%;
+  width: 0%;
+  background: #777;
+  transition: width 0.1s linear;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 18px;
+}
+
+.controls button {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+.extra-controls {
+  margin-top: 15px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.favorite-btn {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #777;
+}
+
+.favorite-btn.favorited {
+  color: red;
+}
+
+.letters-preview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(220px, 1fr));
+  gap: 20px;
+  margin: 40px 0;
+}
+
+@media (max-width: 720px) {
+  .letters-preview { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+}
+
+.preview-card {
+  border: 1.5px solid #000;
+  padding: 15px;
+  font-size: 13px;
+  line-height: 1.5;
+  cursor: pointer;
+  background: #fff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.preview-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+}
+
+.preview-card p {
+  margin: 10px 0 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* TAGS */
+.tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 12px;
+  border: 1px solid #000;
+}
+
+.tag.I, .tag.i { background: #ffe5e5; }
+.tag.love { background: #e5f0ff; }
+.tag.you { background: #efe5ff; }
+.tag.so { background: #e5ffe9; }
+.tag.much { background: #e2df19; }
+.tag.kriza.camelle { background: #d699c2; }
+
+/* ===============================
+   HOME INTRODUCTION
+================================ */
+
+.home-intro {
+  max-width: 700px;
+  margin: 30px 0 50px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #222;
+}
+
+.home-intro p {
+  margin-bottom: 12px;
+}
+
+/* Modal for notifications / color preloading */
+#notificationModal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.35);
+  z-index: 999;
+}
+#notificationModal .modal-content, #modalContent {
+  background: #fff;
+  padding: 18px;
+  border-radius: 10px;
+  border: 2px solid #444;
+  min-width: 260px;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+#notificationModal button {
+  margin-top: 12px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+/* Layout pieces used by the theme script */
+.container {
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 18px;
+  background: #fff;
+}
+.left-side {
+  margin-bottom: 12px;
+}
+.left-side h1 {
+  margin: 0;
+  font-size: 36px;
+  font-family: 'Gochi Hand', cursive;
+}
+.left-side p {
+  margin-top: 6px;
+  color: #555;
+}
+
+/* Time indicator for progress */
+.time-indicator {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #999;
+  margin-top: 8px;
+}
+
+/* Locked overlay for letters */
+.letter-preview { position: relative; padding: 12px; }
+.letter-preview .locked-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  border-radius: 6px;
+  pointer-events: none; /* clicks pass through to card for handling */
+}
+.letter-preview.unlocked { background: #fbfbfb; cursor: pointer; }
+
+/* Letter modal */
+#letterModal { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,0.5); z-index: 1000; }
+#letterModal .modal-content { background: #fff; padding: 20px; border-radius: 10px; max-width: 640px; width: 90%; max-height: 80vh; overflow:auto; border: 2px solid #444; }
+#letterModal #closeLetterModal { float: right; margin-bottom: 8px; }
+#letterModalBody { margin-top: 12px; }
+
+#letterModal {
+  position: fixed;
+  inset: 0;
+  display: none; /* default hidden */
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.5);
+  z-index: 1000; /* ensure above everything else */
+}
+
+#letterModal .modal-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 640px;
+  width: 90%;
+  max-height: 80vh; /* allows scrolling for long letters */
+  overflow: auto;   /* scroll inside modal */
+  border: 2px solid #444;
+  position: relative;
+  z-index: 1001;
+}
+
+#closeLetterModal {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: #eee;
+  border: none;
+  padding: 4px 8px;
+  cursor: pointer;
+  z-index: 1002;
+}
+
+/* FLOWERS GALLERY */
+.flowers-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-top: 30px;
+  padding: 15px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.flower-card {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.flower-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.flower-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.flower-date {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  color: white;
+  padding: 12px 10px;
+  font-family: 'Comic Neue', cursive;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Tablet devices */
+@media (max-width: 768px) {
+  .flowers-gallery {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    padding: 12px;
+  }
+  
+  .flower-date {
+    font-size: 11px;
+    padding: 10px 8px;
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 480px) {
+  .flowers-gallery {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+    padding: 10px;
+  }
+  
+  .flower-card {
+    border-radius: 8px;
+  }
+  
+  .flower-date {
+    font-size: 10px;
+    padding: 8px 6px;
+  }
+}
